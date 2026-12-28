@@ -1,0 +1,4 @@
+{"city":"Hội An, Vietnam","engine":"GPU","rmseMetres":0.003803434126709365,"worst":0.03455142676830292,"wetCells":8223,"floodedGpu":766,"floodedCpu":768,"gpuMs":553.3999999985099,"cpuMs":20895.699999999255}
+{"city":"Ellicott City, USA","engine":"GPU","rmseMetres":0.008542775027069833,"worst":0.07738733291625977,"wetCells":4888,"floodedGpu":210,"floodedCpu":210,"gpuMs":416.69999999925494,"cpuMs":18905.800000000745}
+{"city":"Jakarta, Indonesia","engine":"GPU","rmseMetres":0.0063173726554683505,"worst":0.11239826679229736,"wetCells":8634,"floodedGpu":1147,"floodedCpu":1150,"gpuMs":455.5999999977648,"cpuMs":32886.60000000149}
+{"city":"Lisbon, Portugal","engine":"GPU","rmseMetres":0.0008334116400244294,"worst":0.006465494632720947,"wetCells":3747,"floodedGpu":1026,"floodedCpu":1026,"gpuMs":415.80000000074506,"cpuMs":12099.5}
