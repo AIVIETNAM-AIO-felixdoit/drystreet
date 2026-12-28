@@ -321,7 +321,7 @@ export function App() {
           {plan ? <>
             <div><strong className="was">{before.toLocaleString('en')}</strong><span>flooded with no defences</span></div>
             <div><strong>{after.toLocaleString('en')}</strong><span>with this plan</span></div>
-            <p>{after < before ? <><b>{(before - after).toLocaleString('en')} fewer</b> for {money(spent)}</> : after > before ? <b>This plan makes it worse</b> : <>No change for {money(spent)}</>}{worse > 0 && `, though ${worse} newly flood`}{after < before && <em>Green on the map: kept dry</em>}</p>
+            <p>{after < before ? <><b>{(before - after).toLocaleString('en')} fewer</b> for {money(spent)}</> : after > before ? <b>This plan makes it worse</b> : <>No change for {money(spent)}</>}{worse > 0 && `, though ${worse} newly flood`}{after < before && <em>Green: kept dry</em>}</p>
           </> : <div><strong>{before.toLocaleString('en')}</strong><span>buildings flood in this storm</span></div>}
         </div>}
 

@@ -107,8 +107,10 @@ export async function loadCity(io: Io, lat: number, lon: number, name: string): 
     const { cx, cy, k, list } = span(OSM_Z)
     const buildings: City['buildings'] = [], roads: City['roads'] = [], waterRings: Ring[][] = [], greenRings: Ring[][] = []
     const inside = (r: Ring) => r.some((p) => p[0] > 0 && p[1] > 0 && p[0] < N - 1 && p[1] < N - 1)
-    await Promise.all(list.map(async ([x, y]) => {
-      const res = await io.bytes(url.replace('{z}', `${OSM_Z}`).replace('{x}', `${x}`).replace('{y}', `${y}`))
+    // Read tiles in a fixed order, or overlapping outlines would get different ids on each visit.
+    const files = await Promise.all(list.map(([x, y]) => io.bytes(url.replace('{z}', `${OSM_Z}`).replace('{x}', `${x}`).replace('{y}', `${y}`))))
+    list.forEach(([x, y], order) => {
+      const res = files[order]
       if (!res || !res.data.byteLength) return
       const vt = new VectorTile(new PbfReader(new Uint8Array(res.data)))
       const each = (layer: string, fn: (p: any, g: Ring[]) => void) => {
@@ -123,7 +125,7 @@ export async function loadCity(io: Io, lat: number, lon: number, name: string): 
       each('water', (p, g) => { if (p.brunnel !== 'tunnel' && p.class !== 'swimming_pool') waterRings.push(g) })
       each('landcover', (p, g) => { if (['grass', 'wood', 'wetland', 'farmland'].includes(p.class)) greenRings.push(g) })
       each('park', (_p, g) => greenRings.push(g))
-    }))
+    })
     return { buildings, roads, waterRings, greenRings }
   }
 
